@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matias Gidion — Customer Service & Hospitality Professional</title>
+<meta name="description" content="Portofolio Matias Gidion — Customer Service, Hospitality, dan Operasional.">
+
+<!--
+  ====================================================================
+  CARA MENGGANTI GAMBAR
+  ====================================================================
+  Semua slot gambar di halaman ini mengarah ke folder "images/".
+  Cukup upload foto Anda dengan NAMA FILE PERSIS seperti di bawah ini
+  ke dalam folder "images/" (sejajar dengan file index.html ini),
+  maka foto akan otomatis muncul menggantikan kotak placeholder.
+
+    images/gideo.png              -> foto utama di bagian Hero
+    images/tentang.jpg            -> foto di bagian "Tentang Saya" (belum diupload)
+    images/galeri-1.jpg           -> foto Customer Service (belum diupload)
+    images/galeri-2.jpg           -> foto Wedding Organizer (belum diupload)
+    images/galeri-3.jpg           -> foto Barista (belum diupload)
+    images/galeri-4.jpg           -> foto Front Office / Hotel (belum diupload)
+    images/galeri-5.jpg           -> foto Pemasaran / Presentasi (belum diupload)
+    images/galeri-6.jpg           -> foto Pramuniaga / Toko (belum diupload)
+
+    images/matahari.png           -> foto di kartu "Customer Service"
+    images/depa.png               -> foto di kartu "Kasir"
+    images/arrie.jpg              -> foto di kartu "Staf Wedding Organizer"
+    images/victory.jpeg           -> foto di kartu "Staf Pemasaran / Broker"
+    images/point.png              -> foto di kartu "Barista Point Coffee"
+    images/pramu.jpg              -> foto di kartu "Pramuniaga"
+    images/front.jpg              -> foto di kartu "Pelatihan Front Office"
+
+  Jika file belum ada, kotak akan menampilkan ikon + keterangan nama
+  file yang dibutuhkan, jadi Anda tidak akan bingung harus upload ke mana.
+  ====================================================================
+  CARA MENGAKTIFKAN TOMBOL UNDUH SERTIFIKAT
+  ====================================================================
+  Upload file PDF/JPG sertifikat asli Anda ke folder "sertifikat/" dengan
+  nama file berikut, tombol unduh akan otomatis berfungsi:
+
+    sertifikat/general-english-lia-2022.pdf
+    sertifikat/magang-front-office-santika-2021.pdf
+    sertifikat/field-work-practice-smk-2021.pdf
+    sertifikat/table-manner-beston-2020.pdf
+  ====================================================================
+  CARA MENGAKTIFKAN TOMBOL UNDUH CV
+  ====================================================================
+  File CV sudah disertakan di "data/CV MATIAS GIDION.pdf" dan tombol
+  di section "Unduh CV" sudah otomatis mengarah ke file tersebut. Ganti
+  file itu kapan pun CV Anda diperbarui (nama file harus tetap sama).
+  ====================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#0F2027',
+          ink2: '#153138',
+          cream: '#F7F3EA',
+          paper: '#FFFFFF',
+          gold: '#C6974F',
+          gold2: '#E4C486',
+          teal: '#2F6C68',
+          charcoal: '#26221D',
+          muted: '#736C5F',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['IBM Plex Mono', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #F7F3EA; color: #26221D; }
+
+  /* ---- Image slot / placeholder system ---- */
+  .img-slot { position: relative; overflow: hidden; background: #EFE9DA; }
+  .img-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .img-placeholder {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: .5rem;
+    background: repeating-linear-gradient(135deg, #EFE9DA, #EFE9DA 10px, #E6DFCC 10px, #E6DFCC 20px);
+    border: 1.5px dashed #B9AE93; color: #8C8365; text-align: center; padding: 1rem;
+  }
+  .img-placeholder svg { width: 28px; height: 28px; opacity: .6; }
+  .img-placeholder .fname { font-family: 'IBM Plex Mono', monospace; font-size: .68rem; background: #ffffffaa; padding: 2px 8px; border-radius: 999px; }
+
+  /* ---- Ticket / boarding-pass stub (signature element) ---- */
+  .stub {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid #E5DDC8;
+    box-shadow: 0 1px 2px rgba(15,32,39,.04);
+  }
+  .stub::before, .stub::after {
+    content: ""; position: absolute; width: 18px; height: 18px; background: #F7F3EA;
+    border: 1px solid #E5DDC8; border-radius: 999px; top: 50%; transform: translateY(-50%);
+  }
+  .stub::before { left: -10px; }
+  .stub::after { right: -10px; }
+  /* Garis perforasi diletakkan tepat di celah antara kolom tanggal (148px)
+     dan kolom deskripsi, dihitung dari padding kiri kartu (2rem = 32px). */
+  .stub .perforation {
+    position: absolute; top: 0; bottom: 0; left: 192px; width: 0;
+    border-left: 1.5px dashed #D8CFB4;
+  }
+
+  /* Rata kiri-kanan untuk teks deskripsi */
+  .stub ul li { text-align: justify; }
+  #tentang .space-y-5 p { text-align: justify; }
+
+  .eyebrow { letter-spacing: .18em; }
+
+  .link-underline { background-image: linear-gradient(#C6974F,#C6974F); background-size: 0% 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .3s ease; }
+  .link-underline:hover { background-size: 100% 2px; }
+
+  /* ---- Modern social/contact cards ---- */
+  .social-card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: linear-gradient(135deg, rgba(230,196,134,0), rgba(230,196,134,0));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    transition: background .3s ease; pointer-events: none;
+  }
+  .social-card:hover::before { background: linear-gradient(135deg, rgba(230,196,134,.6), rgba(230,196,134,0)); }
+  .social-card::after {
+    content: ""; position: absolute; top: -40%; right: -20%; width: 60%; height: 140%;
+    background: radial-gradient(circle, rgba(230,196,134,.14), transparent 70%);
+    opacity: 0; transition: opacity .4s ease; pointer-events: none;
+  }
+  .social-card:hover::after { opacity: 1; }
+
+  .nav-link { position: relative; }
+  .nav-dot {
+    position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%);
+    width: 5px; height: 5px; border-radius: 999px; background: #C6974F;
+    opacity: 0; transition: opacity .2s;
+  }
+  .nav-link.active .nav-dot { opacity: 1; }
+  .nav-link.active { color: #0F2027; }
+
+  ::selection { background: #E4C486; color: #0F2027; }
+
+  .fade-up { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .fade-up.in { opacity: 1; transform: translateY(0); }
+
+  /* ---- Hamburger icon animation ---- */
+  .hb-line { transition: transform .3s ease, opacity .3s ease, top .3s ease; }
+  #menuBtn.open .hb-1 { top: 50%; transform: translateY(-50%) rotate(45deg); }
+  #menuBtn.open .hb-2 { opacity: 0; }
+  #menuBtn.open .hb-3 { bottom: 50%; transform: translateY(50%) rotate(-45deg); }
+
+  #mobileMenu.open { max-height: 640px; border-top-color: #E5DDC8; }
+  .mobile-link:hover { color: #C6974F; }
+
+  /* ---- Stub perforation: hide on very small screens where layout stacks ---- */
+  @media (max-width: 767px) {
+    .stub { padding-left: 1.25rem !important; }
+  }
+
+  /* ---- Prevent horizontal scroll from long words / wide elements ---- */
+  html, body { max-width: 100%; overflow-x: hidden; }
+
+  /* ---- Fluid type scale for very small phones ---- */
+  @media (max-width: 380px) {
+    h1 { font-size: 2rem !important; }
+  }
+
+  /* ---- Smooth-scroll offset so the sticky navbar never covers a section title ---- */
+  section[id], #top { scroll-margin-top: 84px; }
+
+  /* ---- Interactive hero stats ---- */
+  .stat-card { transition: transform .3s ease; cursor: default; }
+  .stat-card:hover { transform: translateY(-4px); }
+  .stat-card:hover .stat-number { color: #FFFFFF; }
+  .stat-number { transition: color .25s ease; }
+
+  /* ---- Certificate rows + download button ---- */
+  .cert-row { transition: background .25s ease, padding .25s ease; border-radius: .6rem; }
+  .cert-row:hover { background: #FBF7EC; padding-left: .6rem; padding-right: .6rem; }
+  .cert-download {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 999px; border: 1px solid #E5DDC8;
+    color: #C6974F; flex-shrink: 0; transition: background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .cert-download:hover { background: #C6974F; color: #fff; transform: scale(1.08); }
+  .cert-download:active { transform: scale(.96); }
+
+  /* ---- Experience card photo ---- */
+  .exp-photo { min-height: 96px; }
+
+  /* ---- Gallery hover caption + zoom ---- */
+  .gallery-item { cursor: pointer; }
+  .gallery-item img { transition: transform .6s ease; }
+  .gallery-item:hover img { transform: scale(1.09); }
+  .gallery-caption {
+    position: absolute; inset: auto 0 0 0; padding: 1rem;
+    background: linear-gradient(to top, rgba(15,32,39,.88), transparent 85%);
+    color: #F7F3EA; font-size: .8rem; font-weight: 500;
+    opacity: 0; transform: translateY(10px);
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .gallery-item:hover .gallery-caption, .gallery-item:focus-within .gallery-caption { opacity: 1; transform: translateY(0); }
+
+  /* ---- Skill cards slider ---- */
+  .skill-track {
+    display: flex; gap: 1rem; overflow-x: auto;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; padding: 4px 4px 8px;
+  }
+  .skill-track::-webkit-scrollbar { display: none; }
+  .skill-card { flex: 0 0 auto; width: 230px; scroll-snap-align: start; }
+  @media (max-width: 480px) { .skill-card { width: 200px; } }
+
+  /* ---- Download CV section ---- */
+  .cv-card { transition: transform .3s ease, box-shadow .3s ease; }
+  .cv-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(15,32,39,.12); }
+  .cv-btn svg { transition: transform .25s ease; }
+  .cv-btn:hover svg { transform: translateY(2px); }
+
+  /* ---- Floating back-to-top button ---- */
+  #backToTop {
+    position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 50;
+    width: 46px; height: 46px; border-radius: 999px; background: #0F2027; color: #E4C486;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(228,196,134,.4); box-shadow: 0 8px 22px rgba(15,32,39,.28);
+    opacity: 0; pointer-events: none; transform: translateY(12px) scale(.9);
+    transition: opacity .3s ease, transform .3s ease, background .2s ease;
+  }
+  #backToTop.show { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+  #backToTop:hover { background: #C6974F; color: #0F2027; }
+  @media (min-width: 640px) { #backToTop { right: 1.75rem; bottom: 1.75rem; width: 50px; height: 50px; } }
+</style>
+</head>
+
+<body class="font-body antialiased">
+
+<!-- ============ NAVBAR ============ -->
+<header id="top" class="fixed top-0 inset-x-0 z-50 bg-cream/90 backdrop-blur border-b border-[#E5DDC8]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <a href="#top" class="font-display text-base sm:text-lg tracking-tight text-ink font-semibold shrink-0 whitespace-nowrap">Matias Gidion<span class="text-gold">.</span></a>
+
+    <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-muted flex-1 justify-center">
+      <a href="#tentang" class="nav-link whitespace-nowrap hover:text-ink transition"><span class="nav-dot"></span>Tentang Saya</a>
+       <a href="#keahlian" class="nav-link whitespace-nowrap hover:text-ink transition"><span class="nav-dot"></span>Keahlian</a>
+      <a href="#sertifikat" class="nav-link whitespace-nowrap hover:text-ink transition"><span class="nav-dot"></span>Sertifikat</a>
+      <a href="#unduh-cv" class="nav-link whitespace-nowrap hover:text-ink transition"><span class="nav-dot"></span>Curriculum Vitae</a>
+      <a href="#pengalaman" class="nav-link whitespace-nowrap hover:text-ink transition"><span class="nav-dot"></span>Pengalaman</a>
+      <!-- <a href="#galeri" class="nav-link whitespace-nowrap hover:text-ink transition"><span class="nav-dot"></span>Galeri</a> -->
+      <a href="#kontak" class="nav-link whitespace-nowrap hover:text-ink transition"><span class="nav-dot"></span>Social Media</a>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a href="#kontak" class="hidden xl:inline-flex items-center whitespace-nowrap rounded-full bg-ink text-cream text-sm font-medium px-5 py-2.5 hover:bg-ink2 transition">Hubungi Saya</a>
+
+      <!-- Hamburger button (mobile & tablet) -->
+      <button id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu"
+              class="xl:hidden relative w-10 h-10 flex items-center justify-center rounded-full border border-[#E5DDC8] text-ink shrink-0">
+        <span class="sr-only">Menu</span>
+        <span class="hamburger-icon block relative w-5 h-4">
+          <span class="hb-line hb-1 absolute left-0 top-0 w-5 h-[1.5px] bg-ink"></span>
+          <span class="hb-line hb-2 absolute left-0 top-1/2 -translate-y-1/2 w-5 h-[1.5px] bg-ink"></span>
+          <span class="hb-line hb-3 absolute left-0 bottom-0 w-5 h-[1.5px] bg-ink"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile / tablet menu panel -->
+  <nav id="mobileMenu" class="xl:hidden max-h-0 overflow-hidden transition-[max-height] duration-300 ease-in-out bg-cream border-t border-transparent">
+    <div class="px-6 py-2 flex flex-col text-base font-medium text-charcoal/85">
+      <a href="#tentang" class="mobile-link py-3.5 border-b border-[#E5DDC8] flex items-center justify-between">Tentang Saya<span class="text-gold">→</span></a>
+      <a href="#keahlian" class="mobile-link py-3.5 border-b border-[#E5DDC8] flex items-center justify-between">Keahlian<span class="text-gold">→</span></a>
+      <a href="#sertifikat" class="mobile-link py-3.5 border-b border-[#E5DDC8] flex items-center justify-between">Sertifikat<span class="text-gold">→</span></a>
+      <a href="#unduh-cv" class="mobile-link py-3.5 border-b border-[#E5DDC8] flex items-center justify-between">Curriculum Vitae<span class="text-gold">→</span></a>
+      <a href="#pengalaman" class="mobile-link py-3.5 border-b border-[#E5DDC8] flex items-center justify-between">Pengalaman<span class="text-gold">→</span></a>
+      
+      
+      <!-- <a href="#galeri" class="mobile-link py-3.5 border-b border-[#E5DDC8] flex items-center justify-between">Galeri<span class="text-gold">→</span></a> -->
+      <a href="#kontak" class="mobile-link py-3.5 border-b border-[#E5DDC8] flex items-center justify-between">Social Media<span class="text-gold">→</span></a>
+      <a href="#kontak" class="mobile-link mt-4 mb-5 inline-flex items-center justify-center rounded-full bg-ink text-cream text-sm font-medium px-5 py-3">Hubungi Saya</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="relative bg-ink text-cream pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+  <div class="absolute inset-0 opacity-[0.06] pointer-events-none" style="background-image:radial-gradient(circle at 1px 1px, #E4C486 1px, transparent 0); background-size:26px 26px;"></div>
+  <div class="max-w-6xl mx-auto px-5 sm:px-6 relative grid md:grid-cols-[1.2fr_.8fr] gap-10 md:gap-14 items-center">
+    <div>
+      <p class="eyebrow font-mono text-xs uppercase text-gold2 mb-5">Palembang, Sumatera Selatan</p>
+      <h1 class="font-display font-medium leading-[1.05] text-4xl sm:text-5xl md:text-6xl">
+        Matias Gidion
+      </h1>
+      <p class="mt-4 font-display italic text-xl sm:text-2xl text-gold2">
+        Customer Service &amp; Hospitality Professional
+      </p>
+      <p class="mt-6 text-cream/75 leading-relaxed max-w-xl">
+        Berpengalaman di layanan pelanggan, edukasi produk, presentasi, hingga pelatihan karyawan baru.
+        Terbiasa bekerja dengan orientasi target dan ketelitian tinggi — kini siap mengembangkan karier
+        di bidang produksi maupun operasional.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a href="#kontak" class="inline-flex items-center gap-2 rounded-full bg-gold text-ink font-semibold px-6 py-3 hover:bg-gold2 transition">
+          Hubungi Saya
+        </a>
+        <a href="#pengalaman" class="inline-flex items-center gap-2 rounded-full border border-cream/25 px-6 py-3 hover:border-gold2 hover:text-gold2 transition">
+          Lihat Pengalaman
+        </a>
+      </div>
+
+      <div class="mt-10 sm:mt-12 grid grid-cols-3 max-w-md gap-3 sm:gap-6 border-t border-cream/15 pt-6">
+        <div class="stat-card">
+          <p class="font-display text-3xl stat-number text-gold2" data-target="4" data-suffix="+">0</p>
+          <p class="text-xs text-cream/60 mt-1">Tahun Pengalaman Kerja</p>
+        </div>
+        <div class="stat-card">
+          <p class="font-display text-3xl stat-number text-gold2" data-target="7" data-suffix="">0</p>
+          <p class="text-xs text-cream/60 mt-1">Peran &amp; Posisi</p>
+        </div>
+        <div class="stat-card">
+          <p class="font-display text-3xl stat-number text-gold2" data-target="4" data-suffix="">0</p>
+          <p class="text-xs text-cream/60 mt-1">Sertifikat Pelatihan</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-xs">
+      <div class="absolute -inset-3 border border-gold2/30 rounded-[28px]"></div>
+      <div class="img-slot rounded-3xl aspect-[4/5] relative">
+        <img src="images/" alt="Foto Matias Gidion"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-placeholder rounded-3xl" style="display:none;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+          <span>Foto Profil</span>
+          <span class="fname">images/gideo.png</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TENTANG SAYA ============ -->
+<section id="tentang" class="max-w-6xl mx-auto px-5 sm:px-6 py-16 sm:py-20 md:py-24 fade-up">
+  <div class="grid md:grid-cols-[.7fr_1.3fr] gap-12 items-start">
+    <div>
+      <!-- <p class="eyebrow font-mono text-xs uppercase text-gold">01 · Profil</p> -->
+      <h2 class="font-display text-3xl sm:text-4xl mt-3 leading-tight mb-8">Tentang Saya</h2>
+      <div class="relative mx-auto max-w-[280px] md:max-w-none">
+        <div class="absolute -inset-3 border border-gold/25 rounded-[24px] hidden md:block"></div>
+        <div class="img-slot rounded-2xl aspect-[4/5] relative">
+          <img src="images/tentang.jpg" alt="Foto Matias Gidion — Tentang Saya"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="img-placeholder rounded-2xl" style="display:none;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+            <span>Foto Tentang Saya</span>
+            <span class="fname">images/tentang.jpg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-5 text-charcoal/80 leading-relaxed text-[15px] sm:text-base">
+      <br>
+      <br>
+    <p>
+    Nama saya <strong style="color: #8B5E3C;">Matias Gidion</strong>, usia <strong style="color: #8B5E3C;">22 tahun</strong>. Saya adalah individu dengan <strong style="color: #8B5E3C;">semangat belajar yang tinggi</strong>, <strong style="color: #8B5E3C;">disiplin</strong>, serta mampu bekerja secara <strong style="color: #8B5E3C;">mandiri maupun dalam tim</strong>. Memiliki pengalaman dalam <strong style="color: #8B5E3C;">analisis pasar</strong>, <strong style="color: #8B5E3C;">edukasi pelanggan</strong>, <strong style="color: #8B5E3C;">presentasi produk</strong>, <strong style="color: #8B5E3C;">pelayanan pelanggan</strong>, dan <strong style="color: #8B5E3C;">pelatihan karyawan baru</strong>.
+    </p>
+
+    <p>
+      Saya terbiasa bekerja dengan <strong style="color: #8B5E3C;">orientasi target</strong>, memberikan <strong style="color: #8B5E3C;">pelayanan yang profesional</strong>, serta menjaga <strong style="color: #8B5E3C;">ketelitian</strong> dan <strong style="color: #8B5E3C;">tanggung jawab</strong> dalam setiap pekerjaan. Saat ini saya siap mengembangkan karier di bidang <strong style="color: #8B5E3C;">produksi maupun operasional</strong> dengan <strong style="color: #8B5E3C;">kemampuan beradaptasi yang cepat</strong> serta <strong style="color: #8B5E3C;">komitmen untuk memberikan kontribusi terbaik</strong> bagi perusahaan.
+    </p>
+      <div class="flex flex-wrap gap-2 pt-2">
+        <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-white border border-[#E5DDC8]">Pelayanan Pelanggan</span>
+        <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-white border border-[#E5DDC8]">Analisis Pasar</span>
+        <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-white border border-[#E5DDC8]">Presentasi Produk</span>
+        <span class="text-xs font-mono px-3 py-1.5 rounded-full bg-white border border-[#E5DDC8]">Pelatihan Staf Baru</span>
+      </div>
+
+      <!-- ================= Riwayat Pendidikan (dipindahkan ke Tentang Saya) ================= -->
+      <div class="pt-4">
+        <h3 class="font-display text-xl sm:text-2xl mb-4 text-ink">Latar Belakang Pendidikan</h3>
+        <div class="rounded-2xl border border-[#E5DDC8] bg-white p-6 hover:border-gold/60 transition duration-300">
+          <p class="font-mono text-xs text-gold mb-3">April 2019 — April 2022</p>
+          <h4 class="font-display text-xl text-ink">SMK Perhotelan Indonesia Palembang</h4>
+          <p class="text-sm text-charcoal/70 mt-2">Jurusan Perhotelan</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KEAHLIAN ============ -->
+<section id="keahlian" class="bg-ink text-cream py-16 sm:py-20 md:py-24">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <!-- <p class="eyebrow font-mono text-xs uppercase text-gold2 mb-3 fade-up">06 · Kompetensi</p> -->
+    <h2 class="font-display text-3xl sm:text-4xl mb-14 fade-up">Keahlian</h2>
+
+    <div class="space-y-14">
+
+      <!-- Kemampuan Interpersonal -->
+      <div class="skill-group fade-up">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <p class="font-display italic text-xl text-gold2">Kemampuan Interpersonal</p>
+          <div class="flex gap-2 shrink-0">
+            <button type="button" class="skill-prev w-10 h-10 rounded-full border border-cream/20 text-white hover:bg-white hover:border-white hover:text-ink transition flex items-center justify-center" aria-label="Geser ke kiri">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+            </button>
+            <button type="button" class="skill-next w-10 h-10 rounded-full border border-cream/20 text-white hover:bg-white hover:border-white hover:text-ink transition flex items-center justify-center" aria-label="Geser ke kanan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="skill-track">
+
+          <!-- Kepemimpinan : ikon bendera -->
+          <div class="skill-card group rounded-2xl border border-cream/10 bg-white/5 p-6 hover:border-gold2/60 hover:bg-white/10 hover:-translate-y-1 transition duration-300">
+            <div class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center mb-5 group-hover:bg-white group-hover:text-ink transition">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5"/></svg>
+            </div>
+            <p class="font-medium text-cream leading-snug">Kepemimpinan</p>
+          </div>
+
+          <!-- Komunikasi : ikon percakapan -->
+          <div class="skill-card group rounded-2xl border border-cream/10 bg-white/5 p-6 hover:border-gold2/60 hover:bg-white/10 hover:-translate-y-1 transition duration-300">
+            <div class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center mb-5 group-hover:bg-white group-hover:text-ink transition">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>
+            </div>
+            <p class="font-medium text-cream leading-snug">Komunikasi</p>
+          </div>
+
+          <!-- Kerja Sama Tim : ikon kelompok orang -->
+          <div class="skill-card group rounded-2xl border border-cream/10 bg-white/5 p-6 hover:border-gold2/60 hover:bg-white/10 hover:-translate-y-1 transition duration-300">
+            <div class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center mb-5 group-hover:bg-white group-hover:text-ink transition">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+            </div>
+            <p class="font-medium text-cream leading-snug">Kerja Sama Tim</p>
+          </div>
+
+          <!-- Pelayanan Pelanggan : ikon hati -->
+          <div class="skill-card group rounded-2xl border border-cream/10 bg-white/5 p-6 hover:border-gold2/60 hover:bg-white/10 hover:-translate-y-1 transition duration-300">
+            <div class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center mb-5 group-hover:bg-white group-hover:text-ink transition">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+            </div>
+            <p class="font-medium text-cream leading-snug">Pelayanan Pelanggan</p>
+          </div>
+
+          <!-- Pemecahan Masalah : ikon lampu ide -->
+          <div class="skill-card group rounded-2xl border border-cream/10 bg-white/5 p-6 hover:border-gold2/60 hover:bg-white/10 hover:-translate-y-1 transition duration-300">
+            <div class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center mb-5 group-hover:bg-white group-hover:text-ink transition">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
+            </div>
+            <p class="font-medium text-cream leading-snug">Pemecahan Masalah</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Kemampuan Teknis -->
+      <div class="skill-group fade-up">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <p class="font-display italic text-xl text-gold2">Kemampuan Teknis</p>
+          <div class="flex gap-2 shrink-0">
+            <button type="button" class="skill-prev w-10 h-10 rounded-full border border-cream/20 text-white hover:bg-white hover:border-white hover:text-ink transition flex items-center justify-center" aria-label="Geser ke kiri">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+            </button>
+            <button type="button" class="skill-next w-10 h-10 rounded-full border border-cream/20 text-white hover:bg-white hover:border-white hover:text-ink transition flex items-center justify-center" aria-label="Geser ke kanan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="skill-track">
+
+          <!-- Penjualan dan Pemasaran : ikon megafon -->
+          <div class="skill-card group rounded-2xl border border-cream/10 bg-white/5 p-6 hover:border-gold2/60 hover:bg-white/10 hover:-translate-y-1 transition duration-300">
+            <div class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center mb-5 group-hover:bg-white group-hover:text-ink transition">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46"/></svg>
+            </div>
+            <p class="font-medium text-cream leading-snug">Penjualan dan Pemasaran</p>
+          </div>
+
+          <!-- Analisis Pasar : ikon grafik batang -->
+          <div class="skill-card group rounded-2xl border border-cream/10 bg-white/5 p-6 hover:border-gold2/60 hover:bg-white/10 hover:-translate-y-1 transition duration-300">
+            <div class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center mb-5 group-hover:bg-white group-hover:text-ink transition">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+            </div>
+            <p class="font-medium text-cream leading-snug">Analisis Pasar</p>
+          </div>
+
+          <!-- Microsoft Office : ikon komputer -->
+          <div class="skill-card group rounded-2xl border border-cream/10 bg-white/5 p-6 hover:border-gold2/60 hover:bg-white/10 hover:-translate-y-1 transition duration-300">
+            <div class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center mb-5 group-hover:bg-white group-hover:text-ink transition">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
+            </div>
+            <p class="font-medium text-cream leading-snug">Microsoft Office (Word, Excel, PowerPoint)</p>
+          </div>
+
+          <!-- Sistem POS : ikon kartu pembayaran -->
+          <div class="skill-card group rounded-2xl border border-cream/10 bg-white/5 p-6 hover:border-gold2/60 hover:bg-white/10 hover:-translate-y-1 transition duration-300">
+            <div class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center mb-5 group-hover:bg-white group-hover:text-ink transition">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25h-15a2.25 2.25 0 00-2.25 2.25v10.5a2.25 2.25 0 002.25 2.25z"/></svg>
+            </div>
+            <p class="font-medium text-cream leading-snug">Pengoperasian Sistem Point of Sale (POS)</p>
+          </div>
+
+          <!-- Administrasi Front Office : ikon gedung hotel -->
+          <div class="skill-card group rounded-2xl border border-cream/10 bg-white/5 p-6 hover:border-gold2/60 hover:bg-white/10 hover:-translate-y-1 transition duration-300">
+            <div class="w-12 h-12 rounded-full bg-white/15 text-white flex items-center justify-center mb-5 group-hover:bg-white group-hover:text-ink transition">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+            </div>
+            <p class="font-medium text-cream leading-snug">Administrasi Front Office</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PENDIDIKAN + SERTIFIKAT ============ -->
+<section id="sertifikat" class="bg-[#0F2027] text-white py-20 md:py-24 relative overflow-hidden">
+
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 opacity-[0.05] pointer-events-none"
+       style="background-image:radial-gradient(circle at 1px 1px,#E4C486 1px,transparent 0);background-size:28px 28px;">
+  </div>
+
+  <div class="max-w-6xl mx-auto px-5 sm:px-6 relative">
+
+    <div class="flex justify-center">
+
+      <!-- ================= Sertifikat ================= -->
+      <div class="fade-up w-full max-w-2xl text-center">
+
+        <!-- <p class="eyebrow font-mono text-xs uppercase tracking-[.25em] text-gold">
+          04 · Sertifikat
+        </p> -->
+
+        <h2 class="font-display text-3xl mt-3 mb-3 text-white">
+          Sertifikat dan Pelatihan
+        </h2>
+
+        <p class="text-sm text-white/60 mb-8">
+          Klik ikon unduh untuk menyimpan sertifikat.
+        </p>
+
+        <div class="space-y-3 text-left">
+
+          <!-- Item -->
+          <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-5 py-4 hover:border-[#E4C486]/50 hover:bg-white/10 transition">
+
+            <div>
+              <h4 class="font-medium text-white">
+                General English for Adults (Elementary)
+              </h4>
+
+              <p class="text-sm text-white/60">
+                Lembaga Bahasa LIA • 2022
+              </p>
+            </div>
+
+            <a href="sertifikat/general-english-lia-2022.pdf"
+               download
+               class="w-10 h-10 rounded-full bg-white/20 hover:bg-white hover:text-[#0F2027] transition flex items-center justify-center text-white">
+
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"
+                   stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/>
+              </svg>
+
+            </a>
+
+          </div>
+
+          <!-- Item -->
+          <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-5 py-4 hover:border-[#E4C486]/50 hover:bg-white/10 transition">
+
+            <div>
+              <h4 class="font-medium text-white">
+                Sertifikat Magang — Front Office Department
+              </h4>
+
+              <p class="text-sm text-white/60">
+                Hotel Santika Premiere Bandara Palembang • 2021
+              </p>
+            </div>
+
+            <a href="sertifikat/magang-front-office-santika-2021.pdf"
+               download
+               class="w-10 h-10 rounded-full bg-white/20 hover:bg-white hover:text-[#0F2027] transition flex items-center justify-center text-white">
+
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"
+                   stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/>
+              </svg>
+
+            </a>
+
+          </div>
+
+          <!-- Item -->
+          <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-5 py-4 hover:border-[#E4C486]/50 hover:bg-white/10 transition">
+
+            <div>
+              <h4 class="font-medium text-white">
+                Field Work Practice Program
+              </h4>
+
+              <p class="text-sm text-white/60">
+                SMK Perhotelan Indonesia • 2021
+              </p>
+            </div>
+
+            <a href="sertifikat/field-work-practice-smk-2021.pdf"
+               download
+               class="w-10 h-10 rounded-full bg-white/20 hover:bg-white hover:text-[#0F2027] transition flex items-center justify-center text-white">
+
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"
+                   stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/>
+              </svg>
+
+            </a>
+
+          </div>
+
+          <!-- Item -->
+          <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-5 py-4 hover:border-[#E4C486]/50 hover:bg-white/10 transition">
+
+            <div>
+              <h4 class="font-medium text-white">
+                Table Manner Training
+              </h4>
+
+              <p class="text-sm text-white/60">
+                Beston Hotel Palembang • 2020
+              </p>
+            </div>
+
+            <a href="sertifikat/table-manner-beston-2020.pdf"
+               download
+               class="w-10 h-10 rounded-full bg-white/20 hover:bg-white hover:text-[#0F2027] transition flex items-center justify-center text-white">
+
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24"
+                   stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/>
+              </svg>
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ============ UNDUH CV ============ -->
+<section id="unduh-cv" class="bg-white border-y border-[#E5DDC8] py-16 sm:py-20 md:py-24">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="grid md:grid-cols-[.8fr_1.2fr] gap-12 items-center">
+      <div class="fade-up">
+        <!-- <p class="eyebrow font-mono text-xs uppercase text-gold">05 · Dokumen</p> -->
+        <h2 class="font-display text-3xl sm:text-4xl mt-3 leading-tight">Unduh CV Saya</h2>
+        <p class="mt-4 text-charcoal/70 text-sm leading-relaxed max-w-sm">
+          Ingin menyimpan ringkasan pengalaman saya dalam satu file? Unduh CV lengkap versi PDF di samping ini.
+        </p>
+      </div>
+
+      <div class="cv-card fade-up bg-cream border border-[#E5DDC8] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+        <div class="w-16 h-20 shrink-0 rounded-md bg-ink flex items-center justify-center relative">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E4C486" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6M9 8h1M6.75 3h6.379a1.5 1.5 0 011.06.44l3.371 3.37a1.5 1.5 0 01.44 1.061V19.5A1.5 1.5 0 0116.5 21h-9.75A1.5 1.5 0 015.25 19.5v-15A1.5 1.5 0 016.75 3z" /></svg>
+        </div>
+        <div class="flex-1 text-center sm:text-left">
+          <p class="font-display text-lg">CV — Matias Gidion</p>
+          <p class="text-xs text-muted mt-1 font-mono">PDF · Diperbarui Juli 2026</p>
+          <a href="data/CV%20MATIAS%20GIDION.pdf" target="_blank"
+             class="cv-btn mt-4 inline-flex items-center gap-2 rounded-full bg-ink text-cream text-sm font-medium px-6 py-3 hover:bg-ink2 transition">
+            Unduh CV (PDF)
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PENGALAMAN KERJA (signature: ticket stub timeline) ============ -->
+<section id="pengalaman" class="bg-white border-y border-[#E5DDC8] py-16 sm:py-20 md:py-24">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-14 fade-up">
+      <div>
+        <!-- <p class="eyebrow font-mono text-xs uppercase text-gold">02 · Riwayat</p> -->
+        <h2 class="font-display text-3xl sm:text-4xl mt-3">Pengalaman Kerja</h2>
+      </div>
+      <p class="text-sm text-muted max-w-xs">Setiap kartu berikut merangkum satu peran, layaknya tiket check-in — jejak perjalanan karier saya.</p>
+    </div>
+
+    <div class="space-y-6">
+
+      <!-- 1 -->
+      <div class="stub rounded-xl pl-6 sm:pl-8 pr-5 sm:pr-6 py-5 sm:py-6 grid md:grid-cols-[148px_1fr_128px] gap-4 sm:gap-6 fade-up">
+        <div class="perforation hidden md:block"></div>
+        <div>
+          <p class="font-mono text-xs text-gold">Feb 2026 — Sekarang</p>
+          <p class="font-display text-lg mt-2 leading-snug">Customer Service</p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-2">Matahari Department Store Palembang</p>
+          <ul class="text-sm text-charcoal/75 space-y-1.5 list-disc pl-4 marker:text-gold">
+            <li>Memberikan informasi produk, layanan, dan promosi kepada pelanggan.</li>
+            <li>Menangani pertanyaan dan keluhan dengan solusi yang tepat.</li>
+            <li>Menjaga hubungan baik dengan pelanggan melalui pelayanan profesional.</li>
+            <li>Berkoordinasi dengan tim operasional untuk memenuhi kebutuhan pelanggan.</li>
+          </ul>
+        </div>
+        <div class="exp-photo img-slot rounded-lg aspect-[4/3] md:aspect-square">
+          <img src="images/matahari.png" alt="Foto kegiatan Customer Service" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="img-placeholder rounded-lg" style="display:none; padding:.5rem;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 15v3.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V15M15.75 8.25h.008v.008h-.008V8.25zm-2.25 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+            <span class="fname">pengalaman-1.jpg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="stub rounded-xl pl-6 sm:pl-8 pr-5 sm:pr-6 py-5 sm:py-6 grid md:grid-cols-[148px_1fr_128px] gap-4 sm:gap-6 fade-up">
+        <div class="perforation hidden md:block"></div>
+        <div>
+          <p class="font-mono text-xs text-gold">Sep 2025 — Mar 2026</p>
+          <p class="font-display text-lg mt-2 leading-snug">Kasir</p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-2">Matahari Department Store Palembang</p>
+          <ul class="text-sm text-charcoal/75 space-y-1.5 list-disc pl-4 marker:text-gold">
+            <li>Memproses transaksi pembayaran secara akurat menggunakan sistem kasir.</li>
+            <li>Menangani pembayaran tunai maupun non-tunai sesuai prosedur perusahaan.</li>
+            <li>Melakukan rekonsiliasi kas dan memastikan kesesuaian saldo harian.</li>
+            <li>Memberikan pelayanan ramah untuk meningkatkan kepuasan pelanggan.</li>
+          </ul>
+        </div>
+        <div class="exp-photo img-slot rounded-lg aspect-[4/3] md:aspect-square">
+          <img src="images/depa.png" alt="Foto kegiatan Kasir" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-placeholder rounded-lg" style="display:none; padding:.5rem;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 15v3.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V15M15.75 8.25h.008v.008h-.008V8.25zm-2.25 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+            <span class="fname">pengalaman-2.jpg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="stub rounded-xl pl-6 sm:pl-8 pr-5 sm:pr-6 py-5 sm:py-6 grid md:grid-cols-[148px_1fr_128px] gap-4 sm:gap-6 fade-up">
+        <div class="perforation hidden md:block"></div>
+        <div>
+          <p class="font-mono text-xs text-gold">Mei 2025 — Sekarang</p>
+          <p class="font-display text-lg mt-2 leading-snug">Staf Wedding Organizer</p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-2">ARRIE Wedding Organizer</p>
+          <ul class="text-sm text-charcoal/75 space-y-1.5 list-disc pl-4 marker:text-gold">
+            <li>Membantu persiapan dan pelaksanaan acara pernikahan sesuai kebutuhan klien.</li>
+            <li>Berkoordinasi dengan vendor, tim internal, dan klien selama acara berlangsung.</li>
+            <li>Memastikan rangkaian acara berjalan sesuai jadwal yang ditentukan.</li>
+            <li>Menangani kebutuhan operasional dan kendala di lokasi acara.</li>
+          </ul>
+        </div>
+        <div class="exp-photo img-slot rounded-lg aspect-[4/3] md:aspect-square">
+          <img src="images/arrie.jpg" alt="Foto kegiatan Wedding Organizer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="img-placeholder rounded-lg" style="display:none; padding:.5rem;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 15v3.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V15M15.75 8.25h.008v.008h-.008V8.25zm-2.25 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+            <span class="fname">pengalaman-3.jpg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="stub rounded-xl pl-6 sm:pl-8 pr-5 sm:pr-6 py-5 sm:py-6 grid md:grid-cols-[148px_1fr_128px] gap-4 sm:gap-6 fade-up">
+        <div class="perforation hidden md:block"></div>
+        <div>
+          <p class="font-mono text-xs text-gold">Okt 2024 — Agu 2025</p>
+          <p class="font-display text-lg mt-2 leading-snug">Staf Pemasaran / Konsultan Broker</p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-2">PT Victory International Futures</p>
+          <ul class="text-sm text-charcoal/75 space-y-1.5 list-disc pl-4 marker:text-gold">
+            <li>Menganalisis kondisi pasar untuk mengidentifikasi peluang investasi calon nasabah.</li>
+            <li>Melakukan presentasi produk dan edukasi mengenai layanan perusahaan.</li>
+            <li>Membangun hubungan baik dengan calon maupun nasabah aktif.</li>
+            <li>Membantu pelatihan dan pendampingan staf baru.</li>
+          </ul>
+        </div>
+        <div class="exp-photo img-slot rounded-lg aspect-[4/3] md:aspect-square">
+          <img src="images/victory.jpeg" alt="Foto kegiatan Pemasaran / Broker" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="img-placeholder rounded-lg" style="display:none; padding:.5rem;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 15v3.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V15M15.75 8.25h.008v.008h-.008V8.25zm-2.25 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+            <span class="fname">pengalaman-4.jpg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="stub rounded-xl pl-6 sm:pl-8 pr-5 sm:pr-6 py-5 sm:py-6 grid md:grid-cols-[148px_1fr_128px] gap-4 sm:gap-6 fade-up">
+        <div class="perforation hidden md:block"></div>
+        <div>
+          <p class="font-mono text-xs text-gold">Apr 2023 — Sep 2024</p>
+          <p class="font-display text-lg mt-2 leading-snug">Barista Point Coffee</p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-2">Indomaret RH. Najamudin &amp; Indogrosir</p>
+          <ul class="text-sm text-charcoal/75 space-y-1.5 list-disc pl-4 marker:text-gold">
+            <li>Menyiapkan dan menyajikan minuman sesuai standar kualitas Point Coffee.</li>
+            <li>Mengoperasikan mesin kopi serta menjaga kebersihan peralatan kerja.</li>
+            <li>Memberikan pelayanan cepat, ramah, dan profesional kepada pelanggan.</li>
+            <li>Mengelola stok bahan baku dan menjaga kualitas produk.</li>
+          </ul>
+        </div>
+        <div class="exp-photo img-slot rounded-lg aspect-[4/3] md:aspect-square">
+          <img src="images/point.png" alt="Foto kegiatan Barista" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="img-placeholder rounded-lg" style="display:none; padding:.5rem;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 15v3.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V15M15.75 8.25h.008v.008h-.008V8.25zm-2.25 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+            <span class="fname">pengalaman-5.jpg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="stub rounded-xl pl-6 sm:pl-8 pr-5 sm:pr-6 py-5 sm:py-6 grid md:grid-cols-[148px_1fr_128px] gap-4 sm:gap-6 fade-up">
+        <div class="perforation hidden md:block"></div>
+        <div>
+          <p class="font-mono text-xs text-gold">Okt 2022 — Apr 2023</p>
+          <p class="font-display text-lg mt-2 leading-snug">Pramuniaga</p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-2">Indomaret RH. Najamudin</p>
+          <ul class="text-sm text-charcoal/75 space-y-1.5 list-disc pl-4 marker:text-gold">
+            <li>Melayani pelanggan dengan ramah dan profesional.</li>
+            <li>Menata serta memastikan ketersediaan produk di area penjualan.</li>
+            <li>Melakukan pengecekan stok dan membantu proses inventaris barang.</li>
+            <li>Menjaga kebersihan dan kerapihan area toko.</li>
+          </ul>
+        </div>
+        <div class="exp-photo img-slot rounded-lg aspect-[4/3] md:aspect-square">
+          <img src="images/pramu.jpg" alt="Foto kegiatan Pramuniaga" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+         <div class="img-placeholder rounded-lg" style="display:none; padding:.5rem;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 15v3.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V15M15.75 8.25h.008v.008h-.008V8.25zm-2.25 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+            <span class="fname">pengalaman-6.jpg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="stub rounded-xl pl-6 sm:pl-8 pr-5 sm:pr-6 py-5 sm:py-6 grid md:grid-cols-[148px_1fr_128px] gap-4 sm:gap-6 fade-up">
+        <div class="perforation hidden md:block"></div>
+        <div>
+          <p class="font-mono text-xs text-gold">Apr 2022 — Jul 2022</p>
+          <p class="font-display text-lg mt-2 leading-snug">Peserta Pelatihan Front Office</p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-ink mb-2">Hotel Santika Premiere Bandara Palembang</p>
+          <ul class="text-sm text-charcoal/75 space-y-1.5 list-disc pl-4 marker:text-gold">
+            <li>Melayani proses check-in dan check-out tamu sesuai standar operasional hotel.</li>
+            <li>Memberikan informasi fasilitas hotel serta membantu kebutuhan tamu.</li>
+            <li>Mengelola administrasi reservasi dan pencatatan data tamu secara teliti.</li>
+            <li>Berkoordinasi dengan departemen lain untuk pelayanan optimal.</li>
+          </ul>
+        </div>
+        <div class="exp-photo img-slot rounded-lg aspect-[4/3] md:aspect-square">
+          <img src="images/front.jpg" alt="Foto kegiatan Pelatihan Front Office" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="img-placeholder rounded-lg" style="display:none; padding:.5rem;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" style="width:20px;height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 15v3.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V15M15.75 8.25h.008v.008h-.008V8.25zm-2.25 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+            <span class="fname">pengalaman-7.jpg</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERI ============ -->
+<section id="galeri" class="max-w-6xl mx-auto px-5 sm:px-6 py-16 sm:py-20 md:py-24">
+  <div class="flex items-end justify-between flex-wrap gap-4 mb-12 fade-up">
+    <div>
+      <!-- <p class="eyebrow font-mono text-xs uppercase text-gold">07 · Galeri</p> -->
+      <h2 class="font-display text-3xl sm:text-4xl mt-3">Momen Kerja</h2>
+    </div>
+    <p class="text-sm text-muted max-w-xs">Dokumentasi dari berbagai peran yang pernah saya jalani. Arahkan kursor ke foto untuk melihat keterangannya.</p>
+  </div>
+
+  <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-5 fade-up">
+
+    <div class="gallery-item img-slot rounded-2xl aspect-[4/5]" tabindex="0">
+      <img src="images/galeri-1.jpg" alt="Customer Service" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="img-placeholder rounded-2xl" style="display:flex;">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 15v3.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V15M15.75 8.25h.008v.008h-.008V8.25zm-2.25 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+        <span>Customer Service</span>
+        <span class="fname">images/galeri-1.jpg</span>
+      </div>
+      <div class="gallery-caption">Customer Service — Matahari Dept. Store</div>
+    </div>
+
+    <div class="gallery-item img-slot rounded-2xl aspect-[4/5]" tabindex="0">
+      <img src="images/galeri-2.jpg" alt="Wedding Organizer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="img-placeholder rounded-2xl" style="display:flex;">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 15v3.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V15M15.75 8.25h.008v.008h-.008V8.25zm-2.25 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+        <span>Wedding Organizer</span>
+        <span class="fname">images/galeri-2.jpg</span>
+      </div>
+      <div class="gallery-caption">Wedding Organizer — ARRIE</div>
+    </div>
+
+    <div class="gallery-item img-slot rounded-2xl aspect-[4/5]" tabindex="0">
+      <img src="images/galeri-3.jpg" alt="Barista" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="img-placeholder rounded-2xl" style="display:flex;">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 15v3.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V15M15.75 8.25h.008v.008h-.008V8.25zm-2.25 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+        <span>Barista</span>
+        <span class="fname">images/galeri-3.jpg</span>
+      </div>
+      <div class="gallery-caption">Barista — Point Coffee</div>
+    </div>
+
+    <div class="gallery-item img-slot rounded-2xl aspect-[4/5]" tabindex="0">
+      <img src="images/galeri-4.jpg" alt="Front Office Hotel" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="img-placeholder rounded-2xl" style="display:flex;">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 15v3.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V15M15.75 8.25h.008v.008h-.008V8.25zm-2.25 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+        <span>Front Office / Hotel</span>
+        <span class="fname">images/galeri-4.jpg</span>
+      </div>
+      <div class="gallery-caption">Front Office — Hotel Santika</div>
+    </div>
+
+    <div class="gallery-item img-slot rounded-2xl aspect-[4/5]" tabindex="0">
+      <img src="images/galeri-5.jpg" alt="Pemasaran / Presentasi" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="img-placeholder rounded-2xl" style="display:flex;">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 15v3.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V15M15.75 8.25h.008v.008h-.008V8.25zm-2.25 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+        <span>Pemasaran / Presentasi</span>
+        <span class="fname">images/galeri-5.jpg</span>
+      </div>
+      <div class="gallery-caption">Pemasaran — PT Victory International Futures</div>
+    </div>
+
+    <div class="gallery-item img-slot rounded-2xl aspect-[4/5]" tabindex="0">
+      <img src="images/galeri-6.jpg" alt="Pramuniaga / Toko" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="img-placeholder rounded-2xl" style="display:flex;">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 15v3.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V15M15.75 8.25h.008v.008h-.008V8.25zm-2.25 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+        <span>Pramuniaga / Toko</span>
+        <span class="fname">images/galeri-6.jpg</span>
+      </div>
+      <div class="gallery-caption">Pramuniaga — Indomaret</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ KONTAK ============ -->
+<section id="kontak" class="bg-ink2 text-cream py-16 sm:py-20 md:py-24">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="grid md:grid-cols-[1fr_1fr] gap-14">
+      <div class="fade-up">
+        <p class="eyebrow font-mono text-xs uppercase text-gold2 mb-3">Social Media</p>
+        <h2 class="font-display text-3xl sm:text-4xl leading-tight mb-6 text-justify">Mari Terhubung &amp;<br>Berkolaborasi</h2>
+        <p class="text-cream/70 leading-relaxed max-w-md text-justify">
+          Terbuka untuk peluang di bidang produksi, operasional, maupun layanan pelanggan.
+          Silakan hubungi saya melalui sosial media berikut.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 fade-up">
+        <a href="mailto:Diondiondion2004@gmail.com"
+           class="social-card group relative col-span-2 sm:col-span-1 overflow-hidden rounded-2xl border border-cream/10 bg-white/[0.04] p-5 flex flex-col gap-4 transition-all duration-300 hover:border-gold2/50 hover:bg-white/[0.08] hover:-translate-y-1">
+          <div class="w-10 h-10 rounded-full bg-gold/15 text-gold2 flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-gold2 group-hover:text-ink">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0-.828.672-1.5 1.5-1.5h16.5c.828 0 1.5.672 1.5 1.5v10.5a1.5 1.5 0 01-1.5 1.5H3.75a1.5 1.5 0 01-1.5-1.5V6.75zm0 0l9.75 6.75 9.75-6.75" /></svg>
+          </div>
+          <div>
+            <p class="text-xs text-cream/45 font-mono uppercase tracking-wide mb-1">Email</p>
+            <p class="text-cream/90 text-sm sm:text-base break-words group-hover:text-gold2 transition-colors">diondiondion2004@gmail.com</p>
+          </div>
+        </a>
+
+        <a href="tel:+6282381447031"
+           class="social-card group relative overflow-hidden rounded-2xl border border-cream/10 bg-white/[0.04] p-5 flex flex-col gap-4 transition-all duration-300 hover:border-gold2/50 hover:bg-white/[0.08] hover:-translate-y-1">
+          <div class="w-10 h-10 rounded-full bg-gold/15 text-gold2 flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-gold2 group-hover:text-ink">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0-8.25 12-8.25 12 0M9.75 9.75l1.5 4.5m-3-4.5H21m-15 0v9a1.5 1.5 0 001.5 1.5h9a1.5 1.5 0 001.5-1.5v-9" /></svg>
+          </div>
+          <div>
+            <p class="text-xs text-cream/45 font-mono uppercase tracking-wide mb-1">Telepon</p>
+            <p class="text-cream/90 text-sm sm:text-base group-hover:text-gold2 transition-colors">+62 823-8144-7031</p>
+          </div>
+        </a>
+
+        <a href="https://instagram.com/deonbe" target="_blank" rel="noopener"
+           class="social-card group relative overflow-hidden rounded-2xl border border-cream/10 bg-white/[0.04] p-5 flex flex-col gap-4 transition-all duration-300 hover:border-gold2/50 hover:bg-white/[0.08] hover:-translate-y-1">
+          <div class="w-10 h-10 rounded-full bg-gold/15 text-gold2 flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-gold2 group-hover:text-ink">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><path stroke-linecap="round" d="M17.5 6.5h.01"/></svg>
+          </div>
+          <div>
+            <p class="text-xs text-cream/45 font-mono uppercase tracking-wide mb-1">Instagram</p>
+            <p class="text-cream/90 text-sm sm:text-base group-hover:text-gold2 transition-colors">@deonbe</p>
+          </div>
+        </a>
+
+        <div class="social-card group relative overflow-hidden rounded-2xl border border-cream/10 bg-white/[0.04] p-5 flex flex-col gap-4 transition-all duration-300 hover:border-gold2/50 hover:bg-white/[0.08] hover:-translate-y-1">
+          <div class="w-10 h-10 rounded-full bg-gold/15 text-gold2 flex items-center justify-center shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25s-7.5-4.108-7.5-11.25a7.5 7.5 0 1115 0z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs text-cream/45 font-mono uppercase tracking-wide mb-1">Alamat</p>
+            <p class="text-cream/90 text-sm sm:text-base">Palembang, Sumatera Selatan</p>
+          </div>
+        </div>
+
+        <!-- <a href="https://nusatekstudio.github.io/NusaTek-Matias-Gidion/" target="_blank" rel="noopener"
+           class="social-card group relative col-span-2 overflow-hidden rounded-2xl border border-cream/10 bg-white/[0.04] p-5 flex flex-col gap-4 transition-all duration-300 hover:border-gold2/50 hover:bg-white/[0.08] hover:-translate-y-1">
+          <div class="w-10 h-10 rounded-full bg-gold/15 text-gold2 flex items-center justify-center shrink-0 transition-colors duration-300 group-hover:bg-gold2 group-hover:text-ink">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+          </div>
+           <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div>
+              <p class="text-xs text-cream/45 font-mono uppercase tracking-wide mb-1">Portofolio</p>
+              <p class="text-cream/90 text-sm sm:text-base break-all group-hover:text-gold2 transition-colors">nusatekstudio.github.io/NusTek-Matias-Gidion</p>
+            </div> -->
+          <!-- </div> -->
+        <!-- </a> --> 
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOATING BACK-TO-TOP ============ -->
+<button id="backToTop" aria-label="Kembali ke atas" title="Kembali ke atas">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
+</button>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-ink text-cream/50 text-sm py-8 border-t border-cream/10">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <p>© 2026 Create by Team Nusatek.</p>
+    <a href="#" class="hover:text-gold2 transition">Distribute to Customer</a>
+  </div>
+</footer>
+
+<script>
+  // Mobile hamburger menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function closeMenu() {
+    menuBtn.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  function toggleMenu() {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuBtn.classList.toggle('open', isOpen);
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  menuBtn.addEventListener('click', toggleMenu);
+  document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', closeMenu));
+
+  // Close menu automatically if the screen is resized back to desktop width
+  window.addEventListener('resize', () => { if (window.innerWidth >= 1280) closeMenu(); });
+
+  // Scroll-reveal animation
+  const revealEls = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Active nav link on scroll
+  const sections = ['tentang','pengalaman','sertifikat','unduh-cv','keahlian','galeri','kontak'].map(id => document.getElementById(id));
+  const navLinks = document.querySelectorAll('.nav-link');
+  const navIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => s && navIo.observe(s));
+
+  // Interactive hero stats: count up when scrolled into view
+  const statNumbers = document.querySelectorAll('.stat-number');
+  const statIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10) || 0;
+      const suffix = el.dataset.suffix || '';
+      const duration = 1100;
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+        else el.textContent = target + suffix;
+      }
+      requestAnimationFrame(tick);
+      statIo.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  statNumbers.forEach(el => statIo.observe(el));
+
+  // Skill cards slider: arrow buttons scroll one card at a time
+  document.querySelectorAll('.skill-group').forEach(group => {
+    const track = group.querySelector('.skill-track');
+    const step = () => {
+      const card = track.querySelector('.skill-card');
+      return card ? card.getBoundingClientRect().width + 16 : 246;
+    };
+    group.querySelector('.skill-prev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    group.querySelector('.skill-next').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  });
+
+  // Floating back-to-top button
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('show', window.scrollY > 480);
+  });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
